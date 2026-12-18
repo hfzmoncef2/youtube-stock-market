@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>The Subscriber — Would you buy shares in a YouTuber?</title>
+<meta content="Take $1,000 back to March 2017. Pick a creator, replay 130 weeks, and see what a stock price can tell you about a YouTube channel." name="description"/>
+<link href="assets/style.css?v=28" rel="stylesheet"/>
+<link href="assets/edition.css?v=33" rel="stylesheet"/>
+</head>
+<body>
+<main>
+<header class="page" id="front">
+<div class="mast"><div class="ears"><span>EPFL</span><i>Applied Data Analysis</i></div>
+<div class="paper">The Subscriber</div>
+<div class="ears right"><span>Special edition</span><i>18 December 2026</i></div></div>
+<div class="cover">
+<div class="lead">
+<div class="rubric">The creator economy</div>
+<h1>Would you buy<br/> shares in a<br/> <em>YouTuber?</em></h1>
+<p>It’s March 2017. You trade stocks, and a friend swears YouTube is just another market. You put <strong>$1,000</strong> on a channel, priced by its weekly views. Who gets your money?</p>
+</div>
+<div aria-label="A stockbroker shouts into a telephone outside a stock exchange crowned with the YouTube play symbol. Editorial illustration." class="collage" role="img"></div>
+</div>
+<section aria-labelledby="pick" id="trade">
+<h2 id="pick">Pick a channel to invest $1,000</h2>
+<div aria-labelledby="pick" id="tickets" role="group"></div><button id="surprise" type="button" aria-haspopup="dialog">Pick one for me <span aria-hidden="true">↗</span></button>
+</section>
+</header>
+<section aria-labelledby="chosen" class="page" hidden="" id="result">
+<div class="editionline"><b>Your investment</b> <time id="when"></time></div>
+<div class="settlement">
+<div class="resultcopy"><h2 id="chosen" tabindex="-1"></h2>
+<p aria-live="polite" id="verdict"></p>
+<button id="again" type="button">← Change my pick</button><button id="compare" type="button">Compare all four →</button></div>
+<div class="replay"><div class="prices"><span>Weekly views<b id="views"></b></span><span>Subscribers<b id="subs"></b></span><span>S&amp;P 500<b id="market"></b></span></div>
+<div id="race"></div>
+<label class="cue" for="week">Drag the timeline to revisit a week</label><div class="datecontrol"><button id="play" type="button">Pause</button><input aria-label="Week of the investment" id="week" max="129" min="0" type="range" value="0"/><time id="stamp"></time></div>
+<p class="note">Each line starts at $1,000 on 6 March 2017 and tracks the relative change in one measure. Weekly views use a four-week average. The S&amp;P 500 excludes dividends. Values rounded to the nearest $10.</p></div>
+</div><div hidden="" id="standings"></div><button type="button" class="readon" data-dismiss>Return to the story ×</button>
+</section>
+<div class="page byline"><p>By <b>Raid, Joshua, Moncef, Rayen &amp; Ilyass</b></p><p>89,734 channels   /   473 stocks   /   October 2016 – August 2019</p></div><noscript>Please enable JavaScript for the interactive charts. The text and research notes are available below.</noscript>
+<article class="page" id="report">
+<section aria-labelledby="headline-1" class="feature" id="chapter-1">
+<div class="folio"><span>01</span>The comparison</div>
+<div class="spread">
+<div class="column">
+<h2 id="headline-1">What’s a channel worth?</h2>
+<p class="brief ask"><b>Your question</b>What exactly am I buying?</p>
+<p id="opening-quote">By August 2019, Logan Paul had more than seven times as many subscribers as he’d had in March 2017. His weekly views had fallen by a third. You could win or lose on the same channel.</p>
+<p>When you buy a share, someone sells it to you. The two of you agree on a price. When you subscribe, nobody has to leave. And you can stop watching for years without touching that button again.</p>
+<p>That difference leaves a trace. Here are two real histories, one for Netflix stock and one for MrBeast’s subscriber count. We’ve taken the names off. Can you tell which is which?</p>
+<p class="brief take"><b>For your $1,000</b>Your bet follows weekly views, but every channel shows a second number: its subscribers. A share always has a buyer and a seller; a subscriber count has nobody on the other side. Keep both numbers in mind: the story turns on the difference.</p>
+</div>
+<div class="plate" data-chart="guess"></div>
+</div>
+<button class="jump" data-target="fig-subs" type="button">Compare the four investments <span aria-hidden="true">↗</span></button><details class="notebook"><summary>How we chose the 89,734 channels</summary><section class="chapter" data-nav="1. A tempting comparison" id="full-1">
+
+<p>Nobody can really buy shares in a YouTube channel. But the game is less silly than it looks. Attention is the currency of the internet. Every YouTube channel competes for the same scarce thing, your time, and shows its score in public: how many people subscribe, and how many views it gets. Anyone can follow these numbers week after week, the way investors follow a share price.</p>
+<p>So is YouTube a stock market in disguise? To find out, we put <b class="yt">89,734 channels</b> and <b class="sp">473 American companies</b> through the same tests. The first step is to agree on the words: each term of finance needs a translation.</p>
+<figure class="wide">
+<figcaption><h3>How to read YouTube like a trader</h3></figcaption>
+<table class="words">
+<thead><tr><th class="sp">On the stock market</th><th class="yt">On YouTube</th></tr></thead>
+<tbody>
+<tr><td>A company’s stock</td><td>A channel</td></tr>
+<tr><td>Its share price</td><td>Its number of subscribers (chapter 3 tries two others)</td></tr>
+<tr><td>The return of a week</td><td>The subscriber growth of a week</td></tr>
+<tr><td>A sector, such as Energy</td><td>A category, such as Gaming</td></tr>
+<tr><td>The market: the average of all stocks</td><td>The market: the average of all channels</td></tr>
+</tbody>
+</table>
+<p class="note">Buying and selling have no exact translation. Subscribing is a bit like buying, and unsubscribing like selling. But a subscription is free, nobody has to sell it to you, and our data only show the total count, not who joins or leaves.</p>
+</figure>
+<h3 class="step">But which number is the price?</h3>
+<p>In this table, the price of a channel is its number of subscribers. The opening bet tracks weekly views and shows what subscribers would have paid instead. Does it matter? Here are the same four channels, seen both ways.</p>
+<figure class="wide">
+<figcaption>
+<h3>Count subscribers and everyone wins. Count weekly views and only PewDiePie does.</h3>
+<p>Value of $1,000 invested in March 2017. Same scale on both sides: from one gridline to the next, the value doubles.</p>
+</figcaption>
+<div class="pair">
+<div><h4>If the price is the number of subscribers</h4><div class="chart" id="fig-subs"></div></div>
+<div><h4>If the price is the views per week</h4><div class="chart" id="fig-views"></div></div>
+</div>
+<p class="note">Source: YouNiverse. Views per week are averaged over the last four weeks. Weeks in which YouTube corrected the view counter downwards are left out.</p>
+</figure>
+<p>Look at Logan Paul. His subscribers were multiplied by seven. His weekly views were multiplied by six in a few months, then fell below their starting point. Both numbers are true, but they do not tell the same story.</p>
+<p class="pull">Subscribers pile up. Views come and go.</p>
+<p>People subscribe, and rarely leave: the average channel loses subscribers in only <b class="yt">8% of weeks</b>, while a stock falls in <b class="sp">44% of them</b>. Weekly views go up and down, because the views of last week do not count again.</p>
+<p>So which one is the price? The game was only a warm-up. In our study, we start with subscribers: the count can go up and down, like a price, even if it rarely falls. Chapter 3 then puts this choice to the test, with two other candidates.</p>
+<p>These four are stars, and we chose them because you may know them. They are not typical: the median channel in our data has <b>42,871 subscribers</b>. So from now on, we look at all channels, not only at the famous ones.</p>
+<h3 class="step">What matters is the change, not the level</h3>
+<p>A gain of 1,000 subscribers is huge for a small channel and invisible for a star. Finance has the same problem with prices, and the same solution: look at <strong>weekly growth</strong>. Going from 100,000 to 101,000 subscribers is a week at +1%, for a channel as for a stock.</p>
+<p>One more step. If a channel grows by 1% every week, another week at +1% is no news. We therefore subtract the average growth of the 12 weeks before. What remains is the <strong>abnormal growth</strong>: the part that the recent past did not announce. Many of our tests use that part.</p>
+<details>
+<summary>For the curious: the two formulas</summary>
+<p>With <i>P</i><sub>t</sub> the subscribers of a channel, or the price of a stock, in week <i>t</i>:</p>
+<p class="math"><math display="block"><msub><mi>r</mi><mi>t</mi></msub><mo>=</mo><mi>ln</mi><msub><mi>P</mi><mi>t</mi></msub><mo>−</mo><mi>ln</mi><msub><mi>P</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></math></p>
+<p class="math"><math display="block"><msubsup><mi>r</mi><mi>t</mi><mtext>abn</mtext></msubsup><mo>=</mo><msub><mi>r</mi><mi>t</mi></msub><mo>−</mo><mfrac><mn>1</mn><mn>12</mn></mfrac><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mn>12</mn></munderover><msub><mi>r</mi><mrow><mi>t</mi><mo>−</mo><mi>k</mi></mrow></msub></math></p>
+<p>For small changes, the log return <i>r</i> is almost the same as the growth in percent. The notebook gives all the details.</p>
+</details>
+<h3 class="step">Two markets, one set of rules</h3>
+<p>The channels come from <a target="_blank" rel="noopener noreferrer" href="https://zenodo.org/record/4650046">YouNiverse</a>, a public dataset built at EPFL with the weekly subscriber counts of more than 133,000 English-language channels. The companies are those of the S&amp;P 500, the index of large American firms.</p>
+<p>For the comparison to be fair, both go through the same code, over the same weeks: October 2016 to August 2019. We keep channels from the moment they have 10,000 subscribers, and only series that are long enough to judge.</p>
+<figure>
+<figcaption><h3>Two channels out of three are followed long enough</h3></figcaption>
+<div class="split" id="fig-funnel"></div>
+<p class="note">On the other side, 473 companies of today’s S&amp;P 500 pass the same length rule. Both lists only contain survivors: channels that were large in 2019, and firms that are in the index today. Chapter 2 comes back to this.</p>
+</figure>
+<p>Both markets also come with ready-made sectors. But YouTube’s are far less balanced.</p>
+<figure class="wide">
+<figcaption>
+<h3>Four categories hold 61% of the YouTube market</h3>
+<p>Share of channels in each category, and of companies in each sector. Same scale on both sides.</p>
+</figcaption>
+<div class="pair">
+<div class="mock">
+
+
+<div class="mock-body"><h4 class="yt">YouTube, 89,734 channels</h4><p aria-hidden="true" class="mock-cols"><span>Category</span><span>Share of channels</span></p><div class="bars" id="fig-yt"></div></div>
+</div>
+<div class="mock">
+
+<div class="mock-body"><h4 class="sp">S&amp;P 500, 473 companies</h4><p aria-hidden="true" class="mock-cols"><span>Sector</span><span>Share of companies</span></p><div class="bars" id="fig-sp"></div></div>
+</div>
+</div>
+<p class="note">Every channel and every company counts once, whatever its size. 113 channels without a category are not shown.</p>
+</figure>
+<p>Keep this in mind for later: when we say “the YouTube market”, we mostly mean music, entertainment, gaming and vlogs.</p>
+<h3 class="step">Stock or channel?</h3>
+<p>So far we have only given new names to things, and a new name proves nothing. If YouTube works like a stock market, a channel should be hard to tell from a stock. Can you do it?</p>
+<figure class="wide" id="guess">
+<figcaption>
+<h3 class="ask" id="guess-title" tabindex="-1">One is a company of the S&amp;P 500, the other is a YouTube channel. <strong>Click on the channel.</strong></h3>
+<p>Each bar is one week, from April 2017 to August 2019. Above the line, growth was better than the average of the 12 weeks before. Below the line, it was worse.</p>
+</figcaption>
+<div class="suspects" id="suspects"></div>
+<div id="guess-answer" role="status"></div>
+<p class="note">Abnormal weekly growth of the subscribers of a channel and of the price of a stock, over the same weeks. Each series has its own vertical scale.</p>
+</figure>
+<p>Across all channels the median correlation between consecutive weeks was 0.73, compared with −0.05 for stocks. Does it come from the channels themselves, or from the way such data are collected? Before going further, chapter 2 puts it to the test.</p><button class="fold" type="button">Close notes ×</button>
+</section></details>
+</section><section aria-labelledby="headline-2" class="feature" id="chapter-2">
+<div class="folio"><span>02</span>The stress test</div>
+<div class="spread">
+<div class="column">
+<h2 id="headline-2">Half a subscriber?</h2>
+<p class="brief ask"><b>Your question</b>Can I trust these numbers?</p>
+<p>You either subscribe or you don’t. So why did <strong>83% of weekly subscriber counts</strong> in our data contain fractions?</p>
+<p>Averaging several counts within a week could explain those fractions. It could also make one great week look like two. Tesla rose 27% in a single week in October 2018. Average the daily prices and you see consecutive gains of 12% and 14%.</p>
+<p>We tried this with all 473 stocks. Averaging raised the correlation between consecutive weeks from −0.05 to 0.23. That closes about a third of the gap with YouTube, where the median was 0.73.</p>
+<p>A second trap is selection. YouNiverse only kept channels that had passed 10,000 subscribers by 2019, so the small channels in it are the ones that made it: below that line they grew almost threefold in a year, against 58% above it. That is why every chapter starts at 10,000 subscribers.</p>
+<p class="brief take"><b>For your $1,000</b>The dataset rebuilt part of the counts, but the main pattern is real: even between true readings, a good week of subscribers announces the next one.</p>
+</div>
+<div class="plate" data-chart="fig-last"></div>
+</div>
+<button class="jump" data-target="fig-placebo" type="button">Compare persistence across 473 stocks <span aria-hidden="true">↗</span></button><details class="notebook"><summary>Check the averages and sample selection</summary><section class="chapter" data-nav="2. The stress test" id="full-2">
+
+<p>Before an investor trusts a number, they check that it survives bad conditions. Banks call this a stress test, and our first result deserves one. The typical channel has a persistence of 0.73, the typical stock −0.05. Can this gap survive if we try hard to explain it away?</p>
+<p><strong>In this whole chapter, the price of a channel is its number of subscribers.</strong> Views get their turn in chapter 3.</p>
+<p>Two things could explain it away: the way the subscribers were counted, and the way the channels were selected.</p>
+<h3 class="step">Check 1: the counts look like averages</h3>
+<p>Open the raw data and you meet channels with half a subscriber. In fact, 83% of the weekly counts are not whole numbers. Nobody can be half subscribed, so each value is most likely the average of several counts taken during the week. The dataset does not document this, but it is the most plausible explanation.</p>
+<p>Does it matter? Let us try it on a real stock. In the last full week of October 2018, the price of Tesla jumped by 27%.</p>
+<figure class="wide">
+<figcaption>
+<h3>Tesla’s 27% jump, measured two ways</h3>
+<p>Switch between the last price of each week and the average of its daily closing prices.</p>
+</figcaption>
+<div aria-label="Weekly stock measure" class="switcher" id="tesla-switch" role="group"><button aria-controls="tesla-last" aria-pressed="true" type="button">Last price</button><button aria-controls="tesla-average" aria-pressed="false" type="button">Weekly average</button></div><div class="pair">
+<div id="tesla-last"><div class="chart" id="fig-last"></div></div>
+<div hidden="" id="tesla-average"><div class="chart" id="fig-average"></div></div>
+</div><p class="insight" id="tesla-read" role="status"></p>
+<p class="note">Daily closing prices from Yahoo Finance, October and November 2018, adjusted for later share splits.</p>
+</figure>
+<p>It is the same company and the same jump. But the average mixes the days before the jump with the days after it, so the jump is spread over two weeks: +12%, then +14%. Averaging alone can make good weeks follow each other.</p>
+<h3 class="step">So we gave the stocks a placebo</h3>
+<p>We do not have the original daily counts of YouTube, so we cannot undo the averages. But we can do the opposite: rebuild all 473 stocks with weekly averages, the way YouNiverse seems to be built. We call them <strong>placebo stocks</strong>: real companies, with nothing of YouTube except the way they are counted. If averaging were the whole story, they would look like channels.</p>
+<figure class="wide">
+<figcaption>
+<h3>Averaging explains about a third of the gap. Channels are still far ahead.</h3>
+<p>Persistence of the weekly growth, in subscribers for channels and in share price for stocks. Median of each group.</p>
+</figcaption>
+<div class="chart" id="fig-placebo"></div>
+<p class="note">Abnormal weekly growth, October 2016 to August 2019. The medians are precise: the widest 95% interval, for the stocks, goes from −0.07 to −0.04.</p>
+</figure>
+<p>The placebo moves stocks from −0.05 to 0.23. So averaging does matter. But channels are at 0.73, and the 0.50 that remains cannot come from this kind of averaging. Averaging alone leaves a large gap. The original collection process is uncertain.</p>
+<p><strong>What if the gaps were longer?</strong> Weekly averages are not the only way to rebuild a count. Straight lines between readings far apart would also copy one jump over many weeks. Only 16% of the counts are whole numbers, the ones that can be real readings. Between two of them, nothing is copied: the growth up to one reading and the growth up to the next cover different weeks. We rebuilt the stocks with straight lines spaced like these readings. Week by week, their persistence jumps to 0.57; from one reading to the next, it falls back to −0.08. Channels, from one reading to the next, keep 0.63, and 0.36 when both gaps last four weeks or more. Long straight lines do not explain the persistence either.</p>
+<details>
+<summary>For the curious: what averaging does in theory</summary>
+<p>Persistence is the autocorrelation at one week: the correlation between the abnormal growth of a week and that of the week before. Take a price that moves at random, and average it over <i>m</i> consecutive days. The persistence of its weekly changes becomes:</p>
+<p class="math"><math display="block"><msub><mi>ρ</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><msup><mi>m</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow><mrow><mn>2</mn><mo>(</mo><mn>2</mn><msup><mi>m</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mfrac></math></p>
+<p>For the five trading days of a week, this gives 0.24, very close to the 0.23 that we measure.</p>
+</details>
+<h3 class="step">Check 2: only the winners are on the list</h3>
+<p>YouNiverse only lists channels that had passed 10,000 subscribers by September 2019. Now take a channel that had 3,000 subscribers in 2017. If it is in the data, it is for one reason: it grew. The small channels that stayed small are missing, and we cannot see them.</p>
+<figure class="wide">
+<figcaption>
+<h3>Small channels look like rockets, because the others are not on the list</h3>
+</figcaption>
+<div class="pair">
+<div><h4>Who is in the data? A sketch</h4><div class="chart" id="fig-list"></div></div>
+<div><h4>What 1,000 subscribers become in a year</h4><div class="grow" id="fig-grow"></div>
+<p class="note">Geometric average of the yearly growth, by size at the start of the year: ×2.96 below 10,000 subscribers and ×1.58 above.</p></div>
+</div>
+</figure>
+<p>Below 10,000 subscribers, channels almost triple in a year. Above, they grow by 58%. This is not a law of small channels. It is a selection effect, and it makes growth look stronger than it is. This is why every analysis of this story starts at 10,000 subscribers, as we said in chapter 1.</p>
+<p>The rule removes the strongest part of the problem, not all of it. Channels that disappeared before 2019 are still missing. And our stocks are survivors too, because they come from today’s S&amp;P 500.</p>
+<h3 class="step">The verdict</h3>
+<p>The gap survives. With the 10,000 rule on, and against stocks that are averaged in the same way, the subscribers of a typical channel still have a persistence of 0.73, against 0.23. For the subscribers of a channel, a good week does announce the next one.</p>
+<p>One check is left: our own choice. We took the number of subscribers as the price of a channel. What if views behave more like a stock? Chapter 3 tries them.</p><button class="fold" type="button">Close notes ×</button>
+</section></details>
+</section><section aria-labelledby="headline-3" class="feature" id="chapter-3">
+<div class="folio"><span>03</span>The price</div>
+<div class="spread">
+<div class="column"><h2 id="headline-3">Which number behaves like a price?</h2>
+<p class="brief ask"><b>Your question</b>Which number is the price of a channel?</p>
+<p>Logan Paul could lose half his weekly views and still add millions to his total. One counter starts over every Monday. The other keeps the whole history.</p>
+<p>That distinction changed our answer. Growth in subscribers and total views carried over from week to week. For weekly views the median correlation fell to <strong>0.05</strong>, close to <strong>−0.05</strong> for stocks.</p>
+<p>In a hundred weeks, weekly views fell about 53 times, stock prices 44 times and subscriber counts just eight. From here on we follow both: weekly views as the price, subscribers as the audience. Chapters 4 to 6 say which one each result uses.</p>
+<p class="brief take"><b>For your $1,000</b>Watch weekly views: they are as hard to call as a share price. Subscribers are something else, the size of the audience, and they almost never shrink.</p>
+</div>
+<div class="plate" data-chart="fig-speed"></div>
+</div>
+<button class="jump" data-target="fig-hills" type="button">Compare weekly views, totals and subscribers <span aria-hidden="true">↗</span></button><details class="notebook"><summary>Compare all three measures of attention</summary><section class="chapter" data-nav="3. The price" id="full-3">
+
+<p>In chapter 1, our four channels told a different story when we changed the price. So maybe channels do not behave like stocks for a simple reason: we gave the role of the price to the wrong number. Before going further, an investor would check the price itself. So subscribers face two other candidates.</p>
+<h3 class="step">Meet the candidates</h3>
+<p><strong>Subscribers</strong> tell us how large the audience is. You know them from the first two chapters.</p>
+<p><strong>Total views</strong> count every view since the channel was created. They only add up.</p>
+<p><strong>Views per week</strong> are the price of our opening game: the views a channel gets in one week. Every week, the count starts again from zero, so it can go down as well as up. To get a return, we freeze the views of last week and compare: from 1,000,000 to 800,000 views, the channel loses 20%.</p>
+<p>Here are both, with the real numbers of Logan Paul, whom you met in chapter 1.</p>
+<figure class="wide">
+<figcaption>
+<h3>Logan Paul’s views, week by week</h3>
+<p>Move the slider to compare the running total with the views earned in a single week.</p>
+</figcaption>
+<div class="pair">
+<div><h4>Total since February 2017</h4><div class="chart" id="fig-odometer"></div></div>
+<div><h4>Views this week</h4><div class="chart" id="fig-speed"></div></div>
+</div>
+<div class="timeline"><label for="odo-week">Choose a week</label><output for="odo-week" id="odo-date"></output><input id="odo-week" max="135" min="1" type="range" value="48"/></div><p class="score" id="odo-out" role="status"></p>
+<p class="note">YouNiverse, February 2017 to August 2019. These are individual weeks. The opening bet uses a four-week average. We exclude one downward correction.</p>
+</figure>
+<h3 class="step">When the counter goes backwards</h3>
+<p>Total views should never go down. Sometimes they do: when videos are deleted or views are judged invalid, YouTube corrects the counter. This tells us nothing about attention, so we leave these weeks out. In a usual week, it happens to about 2% of channels. Then came January 2017.</p>
+<figure>
+<figcaption>
+<h3>In January 2017, the views of most channels were corrected at once</h3>
+<p>Share of channels whose total views go down in the week.</p>
+</figcaption>
+<div class="bars funnel" id="fig-corrections"></div>
+</figure>
+<p>On 16 January, the counters rose abnormally. Over the next two weeks, they came back down, for 27% and then 78% of channels. Subscribers did not move. If we kept these weeks, all channels would seem to react together, as if a YouTube market had crashed. So we remove the three weeks for every channel, in all the measures based on views.</p>
+<p>One warning follows from this cleaning. After it, total views never fall, because we took the falls out. “Views never crash” would not be a discovery.</p>
+<h3 class="step">Test 1: does a good week announce the next one?</h3>
+<p>For a stock, the answer is no: last week says almost nothing about this week. To ask the question to a channel, we use the <strong>persistence</strong> of chapter 2, one number per channel. Near 1, a good week is followed by another good week. Near 0, anything can happen.</p>
+<p>Now give a persistence to every channel, and pile them up: you get a hill. Do the same with the 473 stocks: a second hill. If a candidate behaves like a price, its red hill sits on the blue one.</p>
+<figure class="wide">
+<figcaption>
+<h3>Weekly views come closest to stocks</h3>
+<p>Each peak shows where the week-to-week correlations cluster. Dashed lines mark the medians.</p>
+<p><span class="key yt-dot"></span>channels <span class="key sp-dot"></span>stocks</p>
+</figcaption>
+<div class="chart" id="fig-hills"></div>
+<p class="note">Each hill adds up to 100%. Dashed lines: the typical channel and the typical stock (medians). 89,734 channels for subscribers, 88,642 for total views, 87,537 for views per week. “Could pass for a stock” means a persistence inside the range that holds 95% of the stocks.</p>
+</figure>
+<p><strong>Subscribers and total views</strong> are out. Their hills are far to the right: almost every channel has good weeks that follow good weeks.</p>
+<p><strong>Views per week</strong> stay. The typical channel is at 0.05, the typical stock at −0.05, and the two hills overlap.</p>
+<h3 class="step">Test 2: does it go down as often as a price?</h3>
+<p>A price that never falls is not much of a price. A stock goes down almost one week in two. What about a channel?</p>
+<figure>
+<figcaption>
+<h3>Views per week fall about as often as a stock</h3>
+<p>Out of 100 weeks, how many go down?</p>
+</figcaption>
+<div class="bars funnel" id="fig-falls"></div>
+<p class="note">Average over all channels, or all stocks. Total views are not shown: they cannot fall, since we took the corrections out.</p>
+</figure>
+<p>Channels lose subscribers in only 8 weeks out of 100. Their views per week go down in 53, a little more often than a stock.</p>
+<details>
+<summary>For the curious: and the acceleration of views?</summary>
+<p>We tried one more candidate: is a channel growing faster or slower than last week? With <i>r</i><sub>t</sub> the weekly growth of total views, its acceleration is:</p>
+<p class="math"><math display="block"><msub><mi>a</mi><mi>t</mi></msub><mo>=</mo><msub><mi>r</mi><mi>t</mi></msub><mo>−</mo><msub><mi>r</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></math></p>
+<p>Its persistence is 0.01. Next to ordinary stocks, at −0.05, it would do almost as well as views per week: 52% of channels could pass for a stock, against 58%.</p>
+<p>But part of this comes from the calculation. A difference makes a zigzag by itself: after a big step up, the next step is usually down. Suppose that growth is pure noise, with variance σ². Two neighbouring accelerations share the same <i>r</i><sub>t−1</sub>, with opposite signs, so:</p>
+<p class="math"><math display="block"><mi>corr</mi><mo>(</mo><msub><mi>a</mi><mi>t</mi></msub><mo>,</mo><msub><mi>a</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo><mo>=</mo><mfrac><mrow><mo>−</mo><msup><mi>σ</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mo>−</mo><mn>0.5</mn></math></p>
+<p>If we do the same to stocks, they fall to −0.53, far from the 0.01 of channels. The extreme weeks of the acceleration are also much wilder: its excess kurtosis is 12.5, against 4.7 for views per week and 1.3 for stocks. So we keep views per week, which are also easier to read.</p>
+</details>
+<details>
+<summary>For the curious: a third test, on the shape of the weeks</summary>
+<p>We also compared the whole distribution of the weekly changes of channels and stocks, once each series is put on the same scale. The Kolmogorov–Smirnov distance is the largest gap between the two: 0 for the same shape, 1 for no overlap. It gives 0.11 for subscribers and for total views (95% intervals: 0.08 to 0.15), 0.18 for the acceleration, against accelerated stocks (0.16 to 0.22), and 0.09 for views per week (0.06 to 0.13). Two random groups of stocks are already at 0.04, and up to 0.07.</p>
+<p>Views per week are a little closer, but the intervals overlap: this test alone does not pick a winner.</p>
+</details>
+<h3 class="step">Views per week become the price</h3>
+<p>So our first choice did matter. In subscribers, a good week announces the next one. In views per week, it does not.</p>
+<p>How can the same channel do both? Take one that gets a million views a week. Next week, it will probably get about a million again, and so its audience keeps growing at the same pace. That is the persistence of subscribers. But will it get a bit more than a million, or a bit less? Last week hardly tells you. That is the price.</p>
+<p class="pull">You can guess the audience. You cannot guess the surprise.</p>
+<p>From now on, we keep both numbers. Subscribers show how an audience grows. Views per week play the price. They are a wild one: the worst week of a typical channel cuts its views by 56%, while the worst week of a typical stock costs 10%.</p><p>One caution. Views per week are a flow, like the weekly sales of a firm, not a level like a share price. A flow that only jumped at random around a steady level would even look negative from one week to the next (about −0.5). Views per week sit near zero, like the returns of a stock, so their changes really are hard to guess.</p>
+<p>But a price that is hard to guess does not make a market. On a real one, stocks also rise and fall together. Chapter 4 runs the full checklist.</p><button class="fold" type="button">Close notes ×</button>
+</section></details>
+</section><section aria-labelledby="headline-4" class="feature" id="chapter-4">
+<div class="folio"><span>04</span>The investor’s checklist</div>
+<div class="spread">
+<div class="column"><h2 id="headline-4">Do channels move together?</h2>
+<p class="brief ask"><b>Your question</b>Will a basket protect me, as it does with stocks?</p>
+<p>Suppose you split $1,000 between ten creators. If one has a quiet week, another might have a hit. How much of the risk would cancel out?</p>
+<p>A basket of ten channels kept <strong>39%</strong> of a single channel’s volatility in weekly views. Ten stocks kept <strong>59%</strong> of a single stock’s volatility.</p>
+<p>Stocks tend to move together. The market explained about 31% of a typical stock’s fluctuations. For channels, the equivalent was just 2%, whether we used subscribers or weekly views.</p>
+<p>One rule of firms does hold: bigger channels are steadier. But the effect is half as strong: ten times the size makes a channel about 22% steadier, against about 37% for a firm.</p>
+<p class="brief take"><b>For your $1,000</b>Spread your money. A basket of channels calms down far more than a basket of stocks, because YouTube has no market that pulls every channel down in the same week.</p>
+</div>
+<div class="plate" data-chart="prints"></div>
+</div>
+<button class="jump" data-target="basket-bet" type="button">Bet on a basket of channels <span aria-hidden="true">↗</span></button><details class="notebook"><summary>See the full checklist and portfolio tests</summary><section class="chapter" data-nav="4. The checklist" id="full-4">
+
+<p>Economists have a list of facts that hold for almost every stock, in every country and every decade. They call them the <strong>stylized facts</strong>, and any market worth the name should show them. One fact can match by chance; eight rarely do. So far we have compared channels and stocks on one or two measures. Now we run the whole checklist: eight questions that finance asks about any stock, asked about channels too.</p>
+<p>On the chapter page, you made these eight forecasts as the analyst, with subscribers as the price of a channel. The answers are in the full sheet below, in the line “Subscribers”.</p>
+<figure class="wide">
+<figcaption>
+<h3>How close can you get in eight forecasts?</h3>
+<p>The blue mark shows the typical stock. Drag the slider to predict the typical channel using <strong>subscribers</strong>. Each answer can earn up to $100 in a separate practice account.</p>
+</figcaption>
+<div class="prints" id="prints"></div>
+<p class="score" id="prints-score" role="status"></p>
+<button class="linkish" id="prints-all" type="button">Skip to all eight answers</button><button class="linkish" hidden="" id="again-checks" type="button">Try the forecasts again ↻</button>
+</figure>
+<p>Only the first check looks like the stock market: both have rare, violent weeks. One out of eight would not convince an investor. Everything else points the same way. Measured in subscribers, a channel keeps going in the same direction, rarely falls, and barely cares about what the other channels do.</p>
+<h3 class="step">The full sheet</h3>
+<p>A careful analyst also tests the checklist on things that are known to be stocks. Below, every line is compared with stocks in the same way. The other candidates are back from chapter 3, and so are the placebo stocks of chapter 2, the real companies rebuilt with weekly averages. The colour answers one question: if you draw one channel and one stock at random, can you tell which is which from this number?</p>
+<figure class="wide">
+<figcaption>
+<h3>Placebo stocks pass for stocks. Channels never do.</h3>
+<p>Typical value of each line. <span class="chip similar"></span>similar to stocks <span class="chip abit"></span>a bit different <span class="chip different"></span>different. ▲ and ▼: higher or lower than stocks. Tap, hover or focus a cell for details.</p>
+</figcaption>
+<div class="sheet" id="sheet"></div>
+<p class="note">The colour comes from the chance that a random channel has a higher value than a random stock: between 33% and 67%, the two cannot be told apart; between 17% and 33% or 67% and 83%, a bit different; beyond, different. With 90,000 channels, a statistical test would call every tiny gap significant, so we look at the size of the gap instead. The accelerations are compared with accelerated stocks. Intervals and formulas are in the notebook.</p>
+</figure><details>
+<summary>What if the largest channels count more?</summary>
+<p>We measured how much of each channel’s abnormal subscriber growth the overall YouTube market explains. With equal weights, the median R² is 2.1%. Weight the market by subscribers and it falls to 1.1%. Leave each channel out of its own benchmark and it stays near 2.1%. The common movement is small in all three cases.</p>
+<p class="note">89,734 channels · subscriber growth · results notebook, chapter 2. The next test switches to weekly views.</p>
+</details>
+<p>Read the sheet line by line. <strong>Total views</strong> give the same answers as subscribers. <strong>Views per week</strong>, the winner of chapter 3, are the closest of the three: half of their cells are only a bit different. But their worst weeks are far worse than those of stocks, and the market still explains only 2% of their moves (R² = 0.02). That gap does not depend on the price we choose. <strong>Placebo stocks</strong> are blue everywhere except in one column: averaging the prices makes them more persistent, as chapter 2 showed, but it creates none of the other differences. So the weekly averages of YouNiverse cannot be the reason why channels look so different.</p>
+<p>The last three lines are for the <strong>acceleration of views</strong>, the extra candidate in the box of chapter 3, next to stocks and placebo stocks treated in the same way. It is different from them in five columns out of eight. Its wild weeks are wilder than ever, and it still has no market.</p>
+<p>One check is still missing from this sheet. A stock market is not only a list of stocks: it is a crowd that moves together. The fourth card hinted at it. Let us look closer.</p>
+<h3 class="step">Do channels move together?</h3>
+<p>On a stock market, bad news about the economy pulls most stocks down in the same week. This shared part of the risk is what investors call <strong>the market</strong>. There is a simple way to see it: buy several stocks at once. If they moved independently, the bad weeks of some would cancel the good weeks of others, and the basket would become calm. If they move together, the basket stays shaky, however many stocks it holds.</p>
+<p>We did the same with channels. Here the price of a channel is its views per week, the winner of chapter 3: they move a lot, while subscribers almost never fall. The three weeks of the January 2017 correction are left out, as in chapter 3.</p>
+<figure class="wide">
+<figcaption>
+<h3>How much risk is left?</h3>
+<p>Volatility of a basket that puts the same amount in each series, as a share of the volatility of one series. Line: median of random baskets. Band: the middle half of them. Dashed lines show the estimated limits for large baskets. Move along the chart to change the size of the basket.</p>
+</figcaption>
+<div class="bet" id="basket-bet">
+<p><b>Your bet first.</b> Put 100 stocks in one basket and 100 channels in another. How much of the risk of a single one does each basket keep?</p>
+<div class="bet-row"><label class="sp" for="bet-sp">100 stocks</label><input id="bet-sp" max="100" min="0" step="1" type="range" value="50"/><output for="bet-sp">50%</output></div>
+<div class="bet-row"><label class="yt" for="bet-yt">100 channels</label><input id="bet-yt" max="100" min="0" step="1" type="range" value="50"/><output for="bet-yt">50%</output></div>
+<button class="reveal" type="button">Show the real curves</button>
+</div>
+<div class="said" id="bet-result" role="status"></div>
+<div class="slider">
+<label class="hidden-label" for="basket-n">Basket size</label>
+<input class="hidden-label" id="basket-n" max="11" min="0" step="1" type="range"/>
+<p id="basket-out" role="status"></p>
+</div>
+<div class="chart" id="fig-diversify"></div>
+<p class="note">Weekly growth of the views gained each week for channels, weekly log returns for stocks, October 2016 to August 2019, series with at least 90% of the weeks: 45,529 channels and 468 stocks.</p>
+</figure>
+<p>Ten stocks still keep 59% of the risk of one stock, and a hundred keep 53%. That remaining part is the market: it hits every stock at once, so no basket removes it. Ten channels keep only 39% of the risk of one channel, and a hundred keep 19%.</p>
+<p>The reason is in one number. Two stocks taken at random have a correlation of 0.28: they often have good and bad weeks together. Two channels have a correlation of 0.04 (95% interval: 0.02 to 0.06). Each channel lives on its own audience. There is almost no YouTube market for a basket to be exposed to.</p>
+<p>The January 2017 weeks show why the cleaning of chapter 3 matters. If we keep them, the correlation of channels jumps to 0.13: a single correction of the counter would invent a market that does not exist.</p>
+<details>
+<summary>For the curious: where the floor comes from</summary>
+<p>Take <i>N</i> series with the same volatility σ and an average correlation ρ̄ between any two of them. A basket that puts the same amount in each has a volatility σ<sub>P</sub> with:</p>
+<p class="math"><math display="block"><mfrac><msub><mi>σ</mi><mi>P</mi></msub><mi>σ</mi></mfrac><mo>=</mo><msqrt><mfrac><mn>1</mn><mi>N</mi></mfrac><mo>+</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><mo>)</mo></mrow><mover><mi>ρ</mi><mo>‾</mo></mover></msqrt><mspace width="1em"></mspace><mo>⟶</mo><mspace width="1em"></mspace><msqrt><mover><mi>ρ</mi><mo>‾</mo></mover></msqrt></math></p>
+<p>The first term is the risk of each series alone, which shrinks as the basket grows. The second is the shared risk, which stays. The floor is √0.28 = 0.53 for stocks and √0.04 = 0.19 for channels. For ten series, the formula gives 0.59 for stocks and 0.36 for channels, close to the 0.59 and 0.39 that we measure. The intervals resample whole blocks of 8 weeks, so that weeks that follow each other stay together.</p>
+</details>
+<h3 class="step">Does it matter how you pick the basket?</h3>
+<p>Investors are told to spread their money across sectors, and to avoid stocks that move together. We tried both rules with baskets of ten. For the second one, we picked the series with the lowest correlation in 2016 and 2017, then measured the basket in 2018 and 2019, as an investor would have to.</p>
+<figure class="wide">
+<figcaption>
+<h3>Clever choices help with stocks. With channels, there is nothing to dodge.</h3>
+<p>Volatility of a basket of ten, as a share of the volatility of one series. Median, with its 95% interval.</p>
+</figcaption>
+<div class="pair">
+<div><h4 class="yt">Channels</h4><div class="chart" id="fig-choice-yt"></div></div>
+<div><h4 class="sp">Stocks</h4><div class="chart" id="fig-choice-sp"></div></div>
+</div>
+</figure>
+<p>For stocks, ten firms of the same sector keep 67% of the risk, against 57% when they are spread over sectors. Picking stocks that moved little together in the past also tends to help (58% against 65% at random), although the two intervals overlap. For channels, none of this changes anything: 38% in one category or spread over many, 37% or 36% with or without picking. When channels hardly move together, a clever basket has nothing left to remove.</p>
+<h3 class="step">Are big channels steadier, like big firms?</h3>
+<p>A giant firm rarely doubles or halves its sales in a year. A small one can. Economists have measured this for decades: the spread of the yearly growth of firms falls with their size: a firm ten times bigger is about 37% steadier. If a firm were just many small independent shops added together, it would be about 68% steadier. It is less, because the shops of one firm share the same fate.</p>
+<p>The closest thing to the yearly sales of a channel is the number of views it gains in a year. So we grouped channels by that number and measured how much their growth differs from one year to the next.</p>
+<figure class="wide">
+<figcaption>
+<h3>Ten times bigger: how much steadier?</h3>
+<p>How much the spread of yearly growth falls when the size is multiplied by ten. For channels, the size is the number of views gained in a year, or the number of subscribers.</p>
+</figcaption>
+<div class="bars" id="fig-size"></div>
+<p class="note">Yearly windows starting every 13 weeks between October 2016 and August 2019, growth measured against the average of the same start date. A spread that falls as size<sup>−β</sup> falls by 1 − 10<sup>−β</sup> when the size is multiplied by ten. Channels: β = 0.11 for views (95% interval 0.10 to 0.12, channels resampled), 0.13 for subscribers. Firms: β ≈ 0.2 for yearly sales (Stanley et al., 1996, <i>Nature</i>). Independent shops: β = 0.5. The groups of channels behind these numbers are drawn in the notebook, section 4.6.</p>
+</figure>
+<p>A channel ten times bigger is about 22% steadier, a firm about 37%. The rule is not exact for channels: the spread falls fast for channels that gain less than a million views a year, then much more slowly for the bigger ones, which hold four channel-years out of five. But whatever we change (starting after the January 2017 correction, weighting the groups by size, or using subscribers instead of views), channels stay between 13% and 26%, always below firms.</p>
+<p>So this is the one test where channels look like companies rather than like shares: size makes them steadier, as it does for firms, just less. A channel is not priced by buyers and sellers. It grows by gathering an audience, a bit like a small business gathers customers.</p>
+<p>Eight checks, one sheet and three more tests give the same answer. Channels share the rare, violent weeks of stocks, and like firms they get steadier as they grow. The rest does not match. Whatever the price, channels do not move together. And their subscribers rarely fall, and keep the same pace from one week to the next. The burst cards keep coming back: on YouTube, a big week is rarely alone. What happens after it? That is the question of chapter 5.</p><button class="fold" type="button">Close notes ×</button>
+</section></details>
+</section><section aria-labelledby="headline-5" class="feature" id="chapter-5">
+<div class="folio"><span>05</span>Momentum</div>
+<div class="spread">
+<div class="column">
+<h2 id="headline-5">How long does a good week last?</h2>
+<p class="brief ask"><b>Your question</b>I bought just before a channel blew up. When should I sell?</p>
+<p>We stay with the price of chapter 3: views per week. When a channel suddenly gets far more views than usual, how much of that jump is still there three months later?</p>
+<p>We measured the distance from the old pace in multiples of the jump. After twelve weeks, the median channel was <strong>1.5 jumps ahead</strong>, and the median stock 1.4. A good week of views is kept, nothing more, like a good week for a stock.</p>
+<p>The difference is elsewhere. Spikes are twice as common on YouTube, and more often come in a row. And the channels whose views grew most over three months lost about 40% of them over the next three. For stocks, past winners and losers end up level.</p>
+<p class="brief take"><b>For your $1,000</b>Not after one great week: like a stock, the channel keeps its gain. After a great quarter, though, sell: the fastest risers lost about 40% of their weekly views over the next three months.</p>
+</div>
+<div class="plate" data-chart="fig-lead"></div>
+</div>
+<button class="jump" data-target="call" type="button">Predict MrBeast’s next week <span aria-hidden="true">↗</span></button><details class="notebook"><summary>Explore spikes and momentum</summary><section class="chapter" data-nav="5. Momentum" id="full-5">
+
+<p>You bought a channel just before it blew up. When should you sell? A trader looks at two things: what happens after one great week, and what happens after a great quarter. In our stock sample, recent winners had no consistent advantage the following quarter. Is the price of a channel any different? As everywhere since chapter 3, <strong>the price of a channel is its views per week</strong>. We follow channels after unusually strong weeks, then test what traders call <strong>momentum</strong>. Subscribers only come back at the very end, in a box of their own.</p>
+<h3 class="step">What counts as a spike</h3>
+<p>Every channel has its own normal pace. For a channel whose weekly views swing a lot, a small rise is nothing special; for a channel whose views barely move, the same rise would be a great week. So each week is compared with the same channel’s last 12 weeks. If the change in its views is far above that recent normal, three times further than the usual ups and downs, we call it a <strong>spike</strong>. Stocks get exactly the same rule.</p>
+<p>No rule is perfect. Even a series of pure random numbers has a few weeks that cross the line by chance. That is our floor: anything near it is noise.</p>
+<figure class="wide">
+<figcaption>
+<h3>Channels have more spikes, and they come in a row more often</h3>
+</figcaption>
+<div class="pair">
+<div><h4>Share of weeks that are spikes</h4><div class="bars" id="fig-spikes"></div></div>
+<div><h4>Spikes that come right after another spike</h4><div class="bars" id="fig-follow"></div></div>
+</div>
+<p class="note">Views per week for 95,565 channels with at least 52 weeks, prices for 475 stocks, October 2016 to August 2019. Stocks, weekly averages: the same stocks with each week’s price averaged, like the counts of YouNiverse. Pure noise: 400 series of random numbers, 150 weeks each, put through the same rule.</p>
+</figure>
+<p>Stocks are barely above the noise. Channels have a bit more than twice as many spike weeks: 5.4% against 2.3%. And 19% of their spike weeks come right after another spike, against 6% for stocks and 7% for pure noise. Part of that comes from the way the counts are made: stocks averaged over the week, like YouNiverse, reach 11%. Channels still sit above. On YouTube, a big week is a little more likely to have a sequel.</p>
+<h3 class="step">After the spike</h3>
+<p>To follow a spike, we freeze the channel’s normal pace just before it, and we keep score: how far ahead of that old pace are its weekly views, one week later, two weeks later, up to twelve? We count the lead in units of the jump itself. At 1, the channel kept its jump and nothing more. At 0, it fell back to where it would have been. Above 1, its views kept growing faster than their old pace.</p>
+<figure class="wide">
+<figcaption>
+<h3>Twelve weeks after a spike, channels and stocks are in the same place</h3>
+<p>Lead over the old pace, as a multiple of the jump of the spike week. Median over channels, with its 95% interval. Move along the chart to follow a typical spike week by week.</p>
+</figcaption>
+<div class="slider">
+<label class="hidden-label" for="lead-week">Weeks after the spike</label>
+<input class="hidden-label" id="lead-week" max="12" min="0" step="1" type="range" value="12"/>
+<p id="lead-out" role="status"></p>
+</div>
+<div class="chart" id="fig-lead"></div><div class="lead-key"><span>Channels</span><span>Stocks</span><span>Stocks, weekly averages</span></div>
+<p class="note">Views per week: 154,363 spikes from 76,938 channels. Stocks: 895 spikes from 433 stocks. Each had 12 quiet weeks before and 12 weeks of follow-up. Shaded bands show 95% intervals for median leads.</p>
+</figure>
+<p>A stock that jumps keeps roughly its jump: 1.4 times after twelve weeks. A channel does the same: 1.5 times. In the first weeks it even gives a little back, down to 1.05 after three weeks, then slowly climbs again. Stocks averaged over the week, the dashed line, end at 1.9. A good week of views is not the start of a new pace. It is a step, as for a stock.</p>
+<h3 class="step">Do winners keep winning?</h3>
+<p>One last test, the most famous in finance: momentum. Every week from January 2018, we rank all channels by how much their weekly views grew over the last three months. We take the top 10%, the winners, and the bottom 10%, the losers, and we watch their weekly views over the next three months. Nobody looks at the future to make the lists. We do the same with stocks.</p>
+<figure class="wide">
+<figcaption>
+<h3>On YouTube, the winners of the last three months lose the next three</h3>
+<p>Growth over the next 13 weeks of the 10% that grew most and the 10% that grew least in the 13 weeks before. One point per week of ranking.</p>
+</figcaption>
+<div class="pair">
+<div><h4 class="yt">Channels</h4><div class="chart" id="fig-mom-yt"></div></div>
+<div><h4 class="sp">Stocks</h4><div class="chart" id="fig-mom-sp"></div></div>
+</div>
+<p class="note">Views per week for channels, prices for stocks, rankings from January 2018 to mid-2019. Average over all rankings: winners minus losers is −0.72 in log growth for channels (95% interval −0.79 to −0.65) and 0.003 for stocks (−0.03 to 0.03). Waiting two weeks before the three months start gives −0.37 for channels (−0.41 to −0.33).</p>
+</figure>
+<p>For channels the two lines never meet, but the wrong way round for a trader. Past winners lose about 40% of their weekly views over the next three months, and past losers gain about 24%. A quarter that ends on a big week tends to be followed by a quieter one. Part of this is mechanical: the same week closes the ranking and opens the follow-up. Waiting two weeks halves the gap, but it stays. For stocks the lines cross all the time: last quarter’s winners are no better and no worse bets than last quarter’s losers.</p>
+<p>Is this a way to get rich on YouTube? No, and not only because nobody sells shares of channels. We only see channels that were still alive in 2019, and the counts were rebuilt after the fact. What it does say is simple: at the scale of three months, the views of a channel come back down after a burst. On the stock market, the last three months say nothing about the next three.</p>
+<details>
+<summary>And the audience? The same tests on subscribers</summary>
+<p>Chapter 3 kept subscribers as the size of the audience, not as a price. With them, the story is very different, so it is worth seeing once, to keep the two apart.</p>
+<p>With subscribers, 8.5% of weeks are spikes, and 58% of spike weeks follow another spike: a wave of new subscribers lasts several weeks. Twelve weeks after a spike, the channel is 6.9 jumps ahead of its old pace, against 1.4 for stocks. And the 10% of channels that gained subscribers fastest over three months gained another 38% over the next three, against 1% for the slowest 10% (winners minus losers: 0.32 in log growth, 95% interval 0.30 to 0.35).</p>
+<p>A count that only goes up, rebuilt from scattered readings, could fake such a lead. Each button rebuilds the 473 stocks in a different way. To pass for YouTube, a fake has to get two numbers right: the lead after a spike, and how often a week gains exactly the same amount as the week before. Straight lines leave that second mark everywhere.</p>
+<figure class="wide">
+<figcaption>
+<h3>Can you fake the subscriber lead with stock prices?</h3>
+<p>Pick a way to rebuild the stocks. The black mark on each bar is YouTube subscribers.</p>
+</figcaption>
+<div aria-label="Ways to rebuild the stocks" class="fakes" id="fakes" role="group"></div>
+<div class="fake-result" id="fake-result" role="status"></div>
+<p class="note">Daily closing prices of the S&amp;P 500, rebuilt as if they had been counted like YouNiverse. A crawl is one reading of the price. For YouTube, 2.5% of the weekly gains repeat the gain of the week before, as you would expect from real counts.</p>
+</figure>
+<p>Only straight lines between counts four weeks apart reach the subscriber lead, and then more than half of all weeks repeat the week before. Real subscriber counts do it in 2.5% of weeks. On the cleanest counts, the weeks least likely to have been smoothed, the lead after twelve weeks is about 5 instead of 6.9. Its exact size is uncertain, but it stays far above 1.4.</p>
+<p>So after a good week, the audience keeps growing, while the weekly views come back down. For the investor of this story, the price is the views.</p>
+</details>
+<p>So far, every spike we have seen went up. But a market is also judged by how it handles bad news. In March 2017, the very month of our opening game, big advertisers pulled out of YouTube within days. If channels were stocks, that should have been a crash. Chapter 6 checks.</p><button class="fold" type="button">Close notes ×</button>
+</section></details>
+</section><section aria-labelledby="headline-6" class="feature" id="chapter-6">
+<div class="folio"><span>06</span>The boycott</div>
+<div class="spread">
+<div class="column">
+<h2 id="headline-6">The advertisers left. Did viewers follow?</h2>
+<p class="brief ask"><b>Your question</b>The biggest customers walked out. Should I have sold?</p>
+<p>In March 2017, major advertisers pulled ads from YouTube after reports that some ran alongside extremist videos. This was the very month our imaginary trade began.</p>
+<p>We tracked 611 News &amp; Politics channels against a benchmark built from channels with similar growth before the boycott. If viewers left news channels in unusual numbers, we’d expect the gap to turn negative.</p>
+<p>We found no clear break. Our estimates still allow for a shortfall of about 12% in subscribers by late October. And these data can’t tell us what creators lost in advertising revenue.</p>
+<p class="brief take"><b>For your $1,000</b>Holding was fine: viewers did not leave with the advertisers. But a slow loss of up to 12% of subscribers would have gone unnoticed, and the creators’ ad revenue is not in our data.</p>
+</div>
+<div class="plate" data-chart="fig-twin"></div>
+</div>
+<button class="jump" data-target="crash" type="button">Test a hypothetical drop <span aria-hidden="true">↗</span></button><details class="notebook"><summary>See how we built the benchmark</summary><section class="chapter" data-nav="6. The crash" id="full-6">
+
+<p>Mid-March 2017. A London newspaper, The Times, shows that ads of well-known brands are running before extremist videos on YouTube. The British government pulls its ads, then The Guardian, then dozens of others. On 22 March, AT&amp;T and Verizon, two of the biggest advertisers in the United States, join them. YouTubers soon find a name for it: the <strong>Adpocalypse</strong>.</p>
+<p>For a stock, this would be a textbook crash. The biggest customers walk out, revenue drops, and investors sell before everyone else does. If channels were stocks, the channels closest to the scandal should have fallen. Channels about news and politics, full of the topics that advertisers suddenly wanted to avoid, were the most exposed.</p>
+<p>So we have a natural experiment: one group of channels hit hard, on a known date, and many others hit much less. Did News &amp; Politics channels slow down?</p>
+<h3 class="step">Building a benchmark</h3>
+<p>To judge a fund, investors compare it with a <strong>benchmark</strong>: what the money would have done elsewhere. To see the effect of a shock, we need the same thing: what would have happened without it. The usual trick is to compare with a similar group that was not hit, before and after. If the two moved together before the shock, any gap after it is the shock.</p>
+<p>Our first try used Education and Howto &amp; Style as the comparison. It failed its own test: those two categories, which nobody treated, already drift apart from each other. A comparison that finds an effect where there is none cannot be trusted when it finds one.</p>
+<p>So we built a benchmark made to measure. It mixes channels from nine other categories and four size groups, in the proportions that best copy News &amp; Politics between October 2016 and January 2017. Then we kept eight weeks aside, just before the shock, to check the benchmark on weeks it had never seen. It passed. It also passed the test that the first comparison failed.</p>
+<figure class="wide">
+<figcaption>
+<h3>After the advertisers left, News &amp; Politics kept pace with its benchmark</h3>
+<p>Choose a measure, then reveal the weeks after 20 March. Each dot shows how far News &amp; Politics grew above or below its benchmark, in percentage points.</p>
+</figcaption>
+<div aria-label="Measure" class="tabs" id="ad-tabs" role="group"></div>
+<div class="chart" id="fig-twin"></div>
+<p class="note">Synthetic difference in differences (Arkhangelsky and others, 2021), 611 News &amp; Politics channels with at least 10,000 subscribers before the shock. For views, the three weeks of the January 2017 correction are left out. The blue band marks the US election and the inauguration, two events that may have pushed news channels on their own.</p>
+</figure>
+<p>We did not detect a clear break relative to the benchmark around 20 March for subscribers, views or uploads. A smaller difference could have escaped detection.</p>
+<h3 class="step">Against its peers</h3>
+<p>Wandering around zero does not prove much on its own: every group wanders a little. So we gave the same treatment to every other category, as if each had been hit on 20 March, and built a benchmark for each. If the Adpocalypse mattered, News &amp; Politics should stand out from its peers.</p>
+<figure class="wide">
+<figcaption>
+<h3>News &amp; Politics does not stand out from categories that were never targeted</h3>
+<p>Average gap after 20 March, in percentage points of weekly growth, with a 95% interval. Change the measure below.</p>
+</figcaption>
+<div aria-label="Measure for category comparison" class="switcher" id="peer-tabs" role="group"></div><div class="chart" id="fig-lineup"></div>
+<p class="score" id="lineup-out" role="status"></p>
+<p class="note">The interval comes from how much the nine other categories spread, not from the channels inside one category: categories drift as a whole, so this is the honest measure of noise here. With only nine other categories, it is itself rough.</p>
+</figure>
+<h3 class="step">How big a crash could we have missed?</h3>
+<p>“No effect found” is not the same as “no effect”. Our interval is wide, so we should say how big a drop could hide inside it. Imagine a crash, and see if our data would have caught it.</p>
+<figure class="wide">
+<figcaption>
+<h3>What size of drop could we have missed?</h3>
+<p>Subscribers of News &amp; Politics, eight months after the shock, compared with what their benchmark suggests.</p>
+</figcaption>
+<div class="slider">
+<label for="crash">Drag to try a drop</label>
+<input id="crash" max="40" min="0" step="1" type="range" value="20"/>
+<p id="crash-out" role="status"></p>
+</div>
+<div class="chart" id="fig-crash"></div>
+</figure>
+<p>Anything up to about <b id="crash-limit">12%</b> fewer subscribers by the end of October could have slipped through. A real crash, the kind that hits a stock when its biggest customers leave, would have shown.</p>
+<h3 class="step">Why viewers might have stayed</h3>
+<p>One possibility is that the advertisers’ decisions mattered more for revenue than for viewing habits. Would you unsubscribe from a cooking channel because a car brand stopped paying for ads? The data tell us about audiences. They cannot tell us how much income creators lost or why individual viewers stayed.</p>
+<p>Our results also have limits. Categories are those of 2019, chosen after the shock. Channels that gave up before 2019 are not in the data, and those may be exactly the ones the Adpocalypse hurt the most. And other categories also lost ads, so our benchmark was not completely untouched.</p>
+<p>Six chapters, one question. Time to answer it.</p><button class="fold" type="button">Close notes ×</button>
+</section></details>
+</section>
+<section class="feature ending" id="conclusion">
+<div class="folio"><span>§</span>The bottom line</div>
+<div class="endspread">
+<div class="column"><h2>Is YouTube a stock market?</h2>
+<p id="finish-pick">If you bought PewDiePie, you picked the only channel whose weekly views ended higher. If you counted subscribers, all four won.</p>
+<p class="pull">Attention trades like a stock. Loyalty does not.</p>
+<p>A single channel can look like a stock. Its weekly views fall about half the time, and last week’s change tells us little about this week’s. Put thousands of channels together and we see very little of the common movement we found in stocks.</p>
+<p>A good week of views is kept like a good week for a stock, but over a quarter the views come back down: the channels whose weekly views grew fastest lost about 40% of them over the next three months (chapter 5).</p>
+<p>Subscriber growth tells a different story. Over the following 13 weeks, the fastest-growing tenth gained another 38% on average, against 1% for the slowest tenth. We could make a better guess about audience growth than about the next week’s views.</p>
+<p class="brief take"><b>Ready to invest?</b>On weekly views, YouTube works like a market of its own: as hard to call as stocks, easier to spread, quick to cool after a hot quarter. On subscribers, it is no market at all: nobody sells, so the count keeps building. Choose your price before you choose your channel.</p>
+<p class="limits">We only observe channels that survived to 2019 and reached 10,000 subscribers. The stocks are survivors too. One period can’t tell us whether these patterns hold today.</p></div>
+<aside id="clipping">
+<div class="paper">The Subscriber</div>
+<div class="printdate">March 2017  –  August 2019</div>
+<div id="printresult"></div>
+<div class="stamp"><button id="print" type="button">Print my edition</button><button type="button" id="change-pick" aria-haspopup="dialog">Change my pick</button></div>
+</aside></div>
+<details class="notebook"><summary>Compare the findings side by side</summary><section class="chapter" data-nav="Conclusion" id="full-7">
+
+<p class="big-answer">Only on the surface.</p>
+<p>Look at the views of one channel, week after week, and it can pass for a stock: hard to guess, down one week in two, with rare weeks that come out of nowhere. Look at its audience, or at all the channels together, and the disguise falls off.</p>
+<figure class="wide">
+<figcaption><h3>What we found, side by side</h3><p>Typical channel against typical stock, same weeks, same code. A tick marks the only places where they agree.</p></figcaption>
+<div class="verdicts-wrap"><table class="verdicts">
+<thead><tr><th>The question</th><th>Channel</th><th>Stock</th><th>Chapter</th></tr></thead>
+<tbody>
+<tr class="same"><td>Are there rare, huge weeks?</td><td>yes, more</td><td>yes</td><td>4</td></tr>
+<tr class="same"><td>Are bigger ones steadier?</td><td>yes, less</td><td>yes</td><td>4</td></tr>
+<tr class="same"><td>Are views per week as hard to guess as a price?</td><td>0.05</td><td>−0.05</td><td>3</td></tr>
+<tr><td>Does a good week of subscribers announce the next?</td><td>0.73</td><td>−0.05</td><td>2</td></tr>
+<tr><td>Does everyone move together?</td><td>2%, for both prices</td><td>31%</td><td>4</td></tr>
+<tr><td>How often do subscribers fall?</td><td>8% of weeks</td><td>44%</td><td>4</td></tr>
+<tr class="same"><td>Lead in views per week, 12 weeks after a spike</td><td>1.5× the jump</td><td>1.4×</td><td>5</td></tr>
+<tr><td>Do past winners keep winning views?</td><td>no: −40% vs +24%</td><td>no gap</td><td>5</td></tr>
+<tr><td>Drop when the advertisers left?</td><td>none seen</td><td>not tested</td><td>6</td></tr>
+</tbody>
+</table></div>
+<p class="note">0.05, 0.73 and −0.05 are persistences: near 0, one week does not announce the next. Stocks rebuilt like YouNiverse reach 0.23: the averaging of the counts explains about a third of the gap with subscribers, not the rest (chapter 2).</p>
+</figure>
+<h3 class="step">Why</h3>
+<p class="pull">Attention trades like a stock. Loyalty does not.</p><p>Our two numbers measure two different things. Views per week measure <strong>attention</strong>: anyone can stop watching on any day, and the views of a channel move like a price, hard to guess and down one week in two. Subscribers measure <strong>loyalty</strong>: a share changes hands between a buyer and a seller, while a new subscriber can join without anyone leaving, and almost nobody leaves. So the count adds up, and a good week announces the next. With either number, the typical channel shares little of its movement with the rest of YouTube: there is no common market. This reading is ours: we cannot see individual decisions in these numbers, and subscriber totals also hide how many people stopped watching.</p>
+<p>If a channel looks like anything in finance, it is less like a share than like a small business. It grows by gathering customers, it gets steadier as it grows, and the recent past of its audience says a lot about what comes next.</p>
+<h3 class="step">What we cannot say</h3>
+<p>Our data only contain survivors: channels that were large in 2019, and companies that are in the S&amp;P 500 today. The weekly counts were rebuilt by the dataset authors: neither weekly averages nor long straight lines explain the persistence (chapter 2), but the exact size of some results depends on how the counts were rebuilt. Everything comes from one period, October 2016 to August 2019. And apart from chapter 6, we describe patterns, we do not measure causes.</p>
+<p>Back to the $1,000. If your bet follows weekly views, you are trading attention: as hard to call as a stock, and a hot channel cools down. If it follows subscribers, you are betting on loyalty: it keeps building, because nobody has to sell. Choose your price before you choose your channel.</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-5">Code and notebook</a></p><button class="fold" type="button">Close notes ×</button>
+</section></details>
+</section>
+</article></main>
+<footer class="page"><div class="paper">The Subscriber</div>
+<div class="source"><p>Applied Data Analysis · EPFL · 2026<br/>Group 5, TriangleDesBermudes</p>
+<p>Data from <a target="_blank" rel="noopener noreferrer" href="https://zenodo.org/record/4650046">YouNiverse</a> (<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2012.10378">Ribeiro and West, 2021</a>) and Yahoo Finance<br/><a target="_blank" rel="noopener noreferrer" href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-5">Code and results notebook</a></p>
+<p><button id="expand" type="button" aria-haspopup="dialog">Browse all research notes</button><br/><a href="#front">Back to the front page</a></p></div>
+<details class="colophon"><summary>About this edition</summary><p>Data and analysis by the project team. We used AI assistance to develop and test the website, edit the text and create the cover illustration. The stock exchange collage is decorative. The charts use the project’s data exports, except for examples explicitly labelled as illustrations.</p>
+<p>Typeset in Newsreader, Chomsky and IBM Plex. The fictional investment is a way of comparing audience measures. There are no actual share prices for these channels in the study.</p></details>
+</footer>
+<dialog id="reader" aria-labelledby="reader-topic">
+ <div class="reader-head">
+  <h2 id="reader-topic"></h2>
+  <select id="reader-chapters" aria-label="Select a chapter" hidden></select>
+  <button id="reader-close" type="button" autofocus><span>Close</span> <b aria-hidden="true">×</b></button>
+ </div>
+ <div id="reader-body" tabindex="0"></div>
+</dialog>
+<div hidden="" id="tip" role="status"></div>
+<script src="data/ch1.js?v=28"></script>
+<script src="data/ch2.js?v=28"></script>
+<script src="data/ch3.js?v=28"></script>
+<script src="data/ch4.js?v=28"></script>
+<script src="data/ch5.js?v=29"></script>
+<script src="data/ch6.js?v=28"></script>
+<script src="assets/story.js?v=28"></script>
+<script src="assets/ch1.js?v=28"></script>
+<script src="assets/guess.js?v=28"></script>
+<script src="assets/ch2.js?v=28"></script>
+<script src="assets/ch3.js?v=28"></script>
+<script src="assets/ch4.js?v=33"></script>
+<script src="assets/ch5.js?v=34"></script>
+<script src="assets/ch6.js?v=28"></script>
+<script src="assets/extras.js?v=31"></script>
+<script src="assets/edition.js?v=34"></script>
+</body>
+</html>
