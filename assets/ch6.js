@@ -3,9 +3,11 @@
   const pts = v => (v < 0 ? '−' : '+') + Math.abs(100 * v).toFixed(2);
   const outcomes = ['Subscribers', 'Views', 'Videos'];
   let outcome = 'Subscribers';
+  // Display names: "Views" is the growth of total views here, not the views per week of chapters 3 to 5.
+  const label = o => ({ Views: 'Total views', Videos: 'Uploads' })[o] || o;
 
   const tabs = $('#ad-tabs');
-  tabs.innerHTML = outcomes.map(o => `<button type="button" data-o="${o}" aria-pressed="${o === outcome}">${o}</button>`).join('');
+  tabs.innerHTML = outcomes.map(o => `<button type="button" data-o="${o}" aria-pressed="${o === outcome}">${label(o)}</button>`).join('');
 
   // ---------- News & Politics minus its benchmark, week by week ----------
   const twin = $('#fig-twin');
@@ -55,7 +57,7 @@
     </svg>`;
     const p = perm[outcome], n = lineup[outcome].length;
     const r = Math.round(p * n), nth = r + (r === 1 ? 'st' : r === 2 ? 'nd' : r === 3 ? 'rd' : 'th');
-    $('#lineup-out').textContent = `${outcome}: of the ${n} categories, News & Politics has ${r === n ? 'the smallest gap' : `the ${nth} largest gap`}. Nothing sets it apart from categories that were never targeted.`;
+    $('#lineup-out').textContent = `${label(outcome)}: of the ${n} categories, News & Politics has ${r === n ? 'the smallest gap' : `the ${nth} largest gap`}. Nothing sets it apart from categories that were never targeted.`;
     lw = W;
   };
   new ResizeObserver(() => { if (line.clientWidth && line.clientWidth !== lw) drawLineup(); }).observe(line);

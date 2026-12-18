@@ -577,3 +577,5 @@ html.reading body{overflow:hidden;min-height:var(--article-height);overflow-anch
 .column p.pull{font:italic 600 clamp(26px,2.4vw,34px)/1.15 var(--text);letter-spacing:-.025em;color:var(--yt);margin:.2em 0 .7em}
 @media (max-width:700px){.column p.brief{font-size:15px}.column p.brief.ask{font-size:19px}.column p.pull{font-size:26px}}
 @media print{.column p.brief{font-size:12px}.column p.brief.ask{font-size:14px}.column p.pull{font-size:20px}}
+.bet p.bet-hint{font-size:14px;color:var(--soft);margin-top:-4px}
+.game .tally b.ok{color:var(--sp)}.game .tally b.no{color:var(--yt)}

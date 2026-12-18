@@ -4,7 +4,7 @@
   // ---------- Eight checks: the reader forecasts the typical channel on a scale where the typical stock is marked ----------
   const verdictWord = { different: 'Not like a stock', abit: 'A bit like a stock', similar: 'Like a stock' };
   const val = x => parseFloat(x.replace('−', '-').replace('+', '').replace('%', ''));
-  const scales = [[0, 10, .1], [-1, 1, .01], [-1, 1, .01], [0, 100, 1], [0, 20, .1], [-20, 5, .1], [0, 100, 1], [-3, 3, .1]];
+  const scales = [[0, 10, .1], [-1, 1, .01], [-1, 1, .01], [0, 100, 1], [0, 20, .1], [-60, 5, 1], [0, 100, 1], [-3, 3, .1]];
   const unitOf = c => c.sp.endsWith('%') ? '%' : '';
   const show = (x, u, signed) => x === 0 ? '0' + u : (x < 0 ? '−' : signed && x > 0 ? '+' : '') + Math.abs(x).toFixed(u === '%' && Math.abs(x) >= 10 ? 0 : Math.abs(x) < 1 && !u ? 2 : 1) + u;
   const deck = $('#prints'), START = 1000;
@@ -42,7 +42,7 @@
   const score = () => {
     const w = `<span class="wallet">Balance <b>$${wallet.toLocaleString('en-US')}</b></span>` + (done < cards.length ? ` <span class="step-no">${done} answered.</span>` : '');
     $('#prints-score').innerHTML = done < cards.length ? `${w} ${fees.length ? `$${fees.reduce((a, b) => a + b, 0)} in fees so far.` : 'Up to $100 per check.'}`
-      : `${w} ${fees.length ? `$${fees.reduce((a, b) => a + b, 0)} in fees out of $${100 * fees.length}. ` : ''}Rare jumps came closest. The other seven measures differed more.`;
+      : `${w} ${fees.length ? `$${fees.reduce((a, b) => a + b, 0)} in fees out of $${100 * fees.length}. ` : ''}Four checks came close to a stock. The four that matter most to an investor did not.`;
   };
   const focusQuestion=()=>{
     focusForecast(deck.querySelector('.current .q'));
@@ -161,12 +161,13 @@
     revealed = true; betBox.hidden = true; slider.disabled = false; redraw();
     const real = { sp: curve.sp.at(-1)[1], yt: curve.yt.at(-1)[1] }, close = k => Math.abs(bet[k] - real[k]) <= .07;
     const say = {
+      // "a bit" or "much", from the size of the gap between the bet and the data
       sp: close('sp') ? 'Spot on for stocks.' : bet.sp < real.sp
-        ? 'Stocks keep more than you thought: the market hits all of them at once, so no basket removes it.'
-        : 'Stocks keep a bit less than you thought, but the market part never goes away.',
+        ? `Stocks keep ${real.sp - bet.sp > .2 ? 'much' : 'a bit'} more than you thought: the market hits all of them at once, so no basket removes it.`
+        : `Stocks keep ${bet.sp - real.sp > .2 ? 'much' : 'a bit'} less than you thought, but the market part never goes away.`,
       yt: close('yt') ? 'Spot on for channels.' : bet.yt > real.yt
-        ? 'Channels go much lower than you thought: they hardly move together, so their bad weeks cancel out.'
-        : 'Channels keep a little more than you thought, but far less than stocks.',
+        ? `Channels go ${bet.yt - real.yt > .2 ? 'much' : 'a bit'} lower than you thought: they hardly move together, so their bad weeks cancel out.`
+        : `Channels keep ${real.yt - bet.yt > .2 ? 'much' : 'a bit'} more than you thought, but far less than stocks.`,
     };
     $('#bet-result').innerHTML = `<p>Your bet: stocks <b class="sp">${pct(bet.sp)}</b>, channels <b class="yt">${pct(bet.yt)}</b>. In the data: stocks <b class="sp">${pct(real.sp)}</b>, channels <b class="yt">${pct(real.yt)}</b>. Your bets are the dotted circles on the right of the chart.</p><p>${say.sp} ${say.yt}</p>`;
   });

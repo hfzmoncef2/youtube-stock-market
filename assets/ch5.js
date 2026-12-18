@@ -36,10 +36,9 @@
       <line x1="${X(h)}" x2="${X(h)}" y1="${T}" y2="${H - B}" stroke="currentColor" stroke-opacity=".35"/>
       ${lines.map(([k, c]) => `<circle cx="${X(h)}" cy="${Y(lead[k][h][1])}" r="6" fill="${c}" stroke="var(--bg)" stroke-width="2"/>`).join('')}
     </svg>`;
-    const yt = 2 * lead.yt[h][1], sp = 2 * lead.sp[h][1];
     $('#lead-out').innerHTML = h === 0
-      ? 'The week of the spike: both are 2 points ahead of their usual path.'
-      : `<b>${h} week${h > 1 ? 's' : ''}</b> later, the channel’s weekly views are <b class="yt">${one(yt)} points</b> ahead of the path they were on. The stock is <b class="sp">${one(sp)} points</b> ahead.`;
+      ? 'The week of the spike: by definition, both are exactly one jump ahead (1×).'
+      : `<b>${h} week${h > 1 ? 's' : ''}</b> later, the channel’s weekly views are <b class="yt">${lead.yt[h][1].toFixed(2)}×</b> the jump ahead of their old pace. The stock: <b class="sp">${lead.sp[h][1].toFixed(2)}×</b>.`;
     lw = W;
   };
   new ResizeObserver(() => { if (leadChart.clientWidth && leadChart.clientWidth !== lw) drawLead(); }).observe(leadChart);
